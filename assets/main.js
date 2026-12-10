@@ -1,0 +1,9 @@
+'use strict';
+const menu = document.querySelector('.mobile'), nav = document.querySelector('.nav');
+if(menu&&nav) menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+const drop=document.querySelector('.drop'), toggle=document.querySelector('.drop button');
+if(drop&&toggle){toggle.addEventListener('click',()=>{toggle.setAttribute('aria-expanded',String(drop.classList.toggle('open')));});document.addEventListener('click',e=>{if(e.target instanceof Node && !drop.contains(e.target)){drop.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(drop)drop.classList.remove('open');if(toggle)toggle.setAttribute('aria-expanded','false');if(nav)nav.classList.remove('open');if(menu)menu.setAttribute('aria-expanded','false');}});
+const topBtn=document.querySelector('.backtop'); if(topBtn){window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>450),{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+
+const amount=document.getElementById('amount'),mode=document.getElementById('mode'),rate=document.getElementById('rate');if(amount&&mode&&rate){const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(n)+' 元';function calc(){const value=Number(amount.value),r=Number(rate.value)/100;let n,t,g;if(amount.value.trim()===''||!Number.isFinite(value)||value<0||value>1e12){for(const id of ['net','tax','gross'])document.getElementById(id).textContent='—';return;}if(mode.value==='gross'){g=Math.round(value);n=Math.round(g/(1+r));t=g-n;}else{n=Math.round(value);t=Math.round(n*r);g=n+t;}for(const [id,v] of [['net',n],['tax',t],['gross',g]])document.getElementById(id).textContent=fmt(v);}for(const el of [amount,mode,rate]){el.addEventListener('input',calc);el.addEventListener('change',calc);}calc();}
