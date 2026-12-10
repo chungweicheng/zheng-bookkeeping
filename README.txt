@@ -8,3 +8,5 @@
 6. 七項工具皆為本站獨立 HTML/CSS/JavaScript 實作，不依賴第三方工具或 API；可離線操作。稅務及保費試算依工具內標示的年度及假設；正式上線前請由事務所核對適用條件與費率。維護程式位於 assets/toolkit.js，頁面參數與參考來源位於 tool-*.html。
 7. 參考法規：https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340110 （記帳士法第13條）
 8. 所有檔案可編輯；全站連絡資訊為使用者提供資料。
+
+V3：手開發票小幫手升級。tool-invoice.html、assets/invoice.css、assets/invoice.js 為新版必需檔案；其他工具維持 V2。發票日期預設台灣今日，雙月期別隨日期變更。抬頭查詢需連線經濟部公開 API，若跨域或 API 無法存取可手動填寫。預覽非正式發票。
